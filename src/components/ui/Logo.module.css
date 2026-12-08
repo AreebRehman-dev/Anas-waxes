@@ -1,12 +1,17 @@
 .logo {
   display: block;
   height: auto;
+  transition: filter 0.4s var(--ease-out);
 }
 
 .sm {
-  width: calc(var(--u) * 63);
+  width: clamp(4rem, 5vw, 4.75rem);
 }
 
 .lg {
-  width: calc(var(--u) * 76);
+  width: clamp(5rem, 7vw, 6.5rem);
+}
+
+.light {
+  filter: brightness(0) invert(1);
 }

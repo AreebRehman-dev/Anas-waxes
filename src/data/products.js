@@ -25,13 +25,13 @@ import yellowWax from '@/assets/images/products/yellow-wax.jpg';
 export const categories = {
   waxes: {
     id: 'waxes',
-    title: 'Our Product-Waxes',
+    title: 'Our Products: Waxes',
     shortTitle: 'Waxes',
-    note: 'From fully refined paraffin to crude slack wax, every grade we hold is matched to a job — candles, cosmetics, packaging, rubber, board and polishes — and checked before it leaves the yard.',
+    note: 'From fully refined paraffin to crude slack wax, every grade we hold is matched to a job (candles, cosmetics, packaging, rubber, board and polishes) and checked before it leaves the yard.',
   },
   oils: {
     id: 'oils',
-    title: 'Our Product-Oils',
+    title: 'Our Products: Oils',
     shortTitle: 'Oils',
     note: 'Industrial oils for rubber, textiles, leather, pharmaceuticals and cosmetics, supplied in drums. Tell us the grade and the volume you need and we will quote against it.',
   },
@@ -51,7 +51,7 @@ export const products = [
     description:
       'A highly refined, versatile paraffin wax characterized by its low oil content and excellent stability. It provides a clean, consistent burn and solid structural integrity.',
     uses: [
-      'High-end candle manufacturing',
+      'Premium candle manufacturing',
       'Cosmetic formulations',
       'Premium packaging coatings',
     ],
@@ -63,11 +63,11 @@ export const products = [
     range: 'Premium wax products',
     image: lionParaffinWax,
     specs: [
-      { label: 'Oil content', value: '3-5%' },
+      { label: 'Oil content', value: '3 to 5%' },
       { label: 'Packaging', value: '30 kg Bag' },
     ],
     description:
-      'A dependable semi-refined wax that strikes a perfect balance between performance and economy, offering good moisture resistance and moldability.',
+      'A dependable, partially refined wax that strikes a perfect balance between performance and economy, offering good moisture resistance and moldability.',
     uses: [
       'PVC manufacturing',
       'Matchstick industries',
@@ -82,16 +82,16 @@ export const products = [
     range: 'Premium wax products',
     image: fullyRefinedParaffinWax,
     specs: [
-      { label: 'Melting point', value: '58-60°C' },
+      { label: 'Melting point', value: '58 to 60°C' },
       { label: 'Packaging', value: '25 kg Carton' },
     ],
     description:
       'A premium, highly purified grade of paraffin wax characterized by its clean white appearance, odorless profile, and extremely low oil content, offering superior stability and a smooth, flawless finish.',
     uses: [
-      'High-grade luxury candle making',
+      'High grade luxury candle making',
       'Cosmetic formulations',
       'Pharmaceutical ointments',
-      'Food-grade packaging coatings',
+      'Food grade packaging coatings',
     ],
   },
   {
@@ -101,14 +101,14 @@ export const products = [
     range: 'Wax products',
     image: tigerParaffinWax,
     specs: [
-      { label: 'Oil content', value: '7-12%' },
+      { label: 'Oil content', value: '7 to 12%' },
       { label: 'Packaging', value: '30 kg Bag' },
     ],
     description:
       'With a slightly higher oil content, this wax is softer and more pliable at room temperature, making it ideal for applications requiring flexibility and higher adhesion.',
     uses: [
       'Wood board sizing',
-      'Heavy-duty industrial lubricants',
+      'Heavy duty industrial lubricants',
       'Specialized industrial candles',
     ],
   },
@@ -119,11 +119,11 @@ export const products = [
     range: 'Wax products',
     image: lowMeltParaffinWax,
     specs: [
-      { label: 'Oil content', value: '3-5%' },
+      { label: 'Oil content', value: '3 to 5%' },
       { label: 'Packaging', value: '30 kg Bag' },
     ],
     description:
-      'Formulated to turn liquid at lower temperatures, this wax ensures safe application to heat-sensitive surfaces and is gentle on direct contact.',
+      'Formulated to turn liquid at lower temperatures, this wax ensures safe application to surfaces that are sensitive to heat and is gentle on direct contact.',
     uses: ['Spa and therapeutic treatments', 'Flexible paper coatings', 'Delicate casting'],
   },
   {
@@ -133,7 +133,7 @@ export const products = [
     range: 'Wax products',
     image: yellowWax,
     specs: [
-      { label: 'Oil content', value: '7-12%' },
+      { label: 'Oil content', value: '7 to 12%' },
       { label: 'Packaging', value: '30 kg Bag' },
     ],
     description:
@@ -150,8 +150,8 @@ export const products = [
     description:
       'Characterized by finer crystals than standard paraffin, this premium wax is highly flexible, tacky, and possesses a higher melting point and elasticity.',
     uses: [
-      'High-grade cosmetics (lipsticks, creams)',
-      'Hot-melt adhesives',
+      'High grade cosmetics (lipsticks, creams)',
+      'Hot melt adhesives',
       'Laminating agents',
     ],
   },
@@ -163,7 +163,7 @@ export const products = [
     image: petroleumJelly,
     specs: [{ label: 'Packaging', value: '175 kg Drum' }],
     description:
-      'A highly purified, semi-solid mixture of hydrocarbons. It acts as an outstanding emollient, barrier cream base, and specialized lubricant with high stability.',
+      'A highly purified, semisolid mixture of hydrocarbons. It acts as an outstanding emollient, barrier cream base, and specialized lubricant with high stability.',
     uses: [
       'Medical and pharmaceutical ointments',
       'Personal care and cosmetics',
@@ -181,7 +181,7 @@ export const products = [
       { label: 'Packaging', value: '175 kg Drum' },
     ],
     description:
-      'A crude wax with a rich oil content, acting as a highly effective waterproofing and binding agent. Its low melt profile makes it easy to handle in large-scale operations.',
+      'A crude wax with a rich oil content, acting as a highly effective waterproofing and binding agent. Its low melt profile makes it easy to handle in large scale operations.',
     uses: [
       'Dust control agents',
       'Artificial fireplace logs',
@@ -199,7 +199,7 @@ export const products = [
       { label: 'Packaging', value: '175 kg Drum' },
     ],
     description:
-      'An intermediate-refined slack wax that balances firmness with heavy oil properties, providing excellent thermal insulation and structural stability.',
+      'A slack wax of intermediate refinement that balances firmness with heavy oil properties, providing excellent thermal insulation and structural stability.',
     uses: [
       'Wax emulsions',
       'Construction material treatments',
@@ -214,7 +214,7 @@ export const products = [
     image: footsOilMediumMelt,
     specs: [{ label: 'Packaging', value: '175 kg Drum' }],
     description:
-      'A valuable by-product derived during the sweating of slack wax. It contains high levels of liquid hydrocarbons, functioning as an exceptional plasticizer and softener.',
+      'A valuable byproduct derived during the sweating of slack wax. It contains high levels of liquid hydrocarbons, functioning as an exceptional plasticizer and softener.',
     uses: [
       'Textile treatments',
       'Leather processing and softening',
@@ -229,7 +229,7 @@ export const products = [
     image: rubberProcessingOil,
     specs: [{ label: 'Packaging', value: 'Standard Drum' }],
     description:
-      'A high-performance oil designed to improve the dispersion of fillers and flow characteristics of rubber compounds during milling and extrusion.',
+      'A high performance oil designed to improve the dispersion of fillers and flow characteristics of rubber compounds during milling and extrusion.',
     uses: [
       'Automotive tire manufacturing',
       'Industrial hoses',
@@ -261,7 +261,7 @@ export const products = [
     image: footsOilLowMelt,
     specs: [{ label: 'Packaging', value: '175 kg Drum' }],
     description:
-      'A valuable by-product derived during the sweating of slack wax. It contains high levels of liquid hydrocarbons, functioning as an exceptional plasticizer and softener.',
+      'A valuable byproduct derived during the sweating of slack wax. It contains high levels of liquid hydrocarbons, functioning as an exceptional plasticizer and softener.',
     uses: [
       'Rubber and tire manufacturing',
       'Match production',

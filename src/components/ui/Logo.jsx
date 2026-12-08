@@ -4,14 +4,15 @@ import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/cn';
 import styles from './Logo.module.css';
 
-export default function Logo({ size = 'sm', priority = false, className }) {
+/* `light` turns the black logo white, for dark backgrounds. */
+export default function Logo({ size = 'sm', light = false, priority = false, className }) {
   return (
     <Image
       src={logo}
       alt={siteConfig.name}
       priority={priority}
       sizes="120px"
-      className={cn(styles.logo, styles[size], className)}
+      className={cn(styles.logo, styles[size], light && styles.light, className)}
     />
   );
 }

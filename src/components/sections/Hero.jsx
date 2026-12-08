@@ -15,16 +15,29 @@ export default function Hero() {
         placeholder="blur"
         className={styles.image}
       />
+      <div className={styles.shade} aria-hidden="true" />
 
-      <div className={styles.content}>
+      <div className={`container ${styles.content}`}>
+        <p className={`eyebrow ${styles.eyebrow}`}>Established 2009 · Pakistan</p>
         <h1 id="hero-title" className={`display ${styles.title}`}>
-          Waxes &amp; Oils.
+          Waxes &amp; <em>Oils.</em>
         </h1>
-        <p className={styles.sub}>One of the finest in Pakistan.</p>
-        <Button href="#products" className={styles.cta}>
-          Products
-        </Button>
+        <div className={styles.footer}>
+          <p className={styles.sub}>One of the finest in Pakistan.</p>
+          <div className={styles.actions}>
+            <Button href="#products" variant="gold" arrow className={styles.cta}>
+              Products
+            </Button>
+            <Button href="#inquiry" variant="outline">
+              Request a quote
+            </Button>
+          </div>
+        </div>
       </div>
+
+      <a href="#about" className={styles.scroll} aria-label="Scroll to About us">
+        <span className={styles.scrollLine} />
+      </a>
     </section>
   );
 }

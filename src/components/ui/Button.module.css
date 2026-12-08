@@ -4,17 +4,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.875rem;
   overflow: hidden;
+  border: 1px solid transparent;
   border-radius: 999px;
   font: inherit;
+  font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 0.35s var(--ease-out),
+    background-color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
     color 0.45s var(--ease-out),
-    box-shadow 0.45s var(--ease-out),
-    translate 0.45s var(--ease-out),
+    box-shadow 0.5s var(--ease-out),
+    translate 0.5s var(--ease-out),
     opacity 0.25s var(--ease);
 }
 
@@ -23,9 +32,26 @@
   opacity: 0.6;
 }
 
+.label {
+  position: relative;
+}
+
+.arrow {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  transition: translate 0.5s var(--ease-out);
+}
+
+.button:hover .arrow,
+.button:focus-visible .arrow {
+  translate: 0.25rem 0;
+}
+
 /* Outline buttons fill from the bottom on hover. */
 .outline::before,
-.outlineDark::before {
+.outlineDark::before,
+.gold::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -33,85 +59,90 @@
   border-radius: inherit;
   transform: scaleY(0);
   transform-origin: 50% 100%;
-  transition: transform 0.55s var(--ease-out);
+  transition: transform 0.6s var(--ease-out);
 }
 
 .outline:hover::before,
 .outline:focus-visible::before,
 .outlineDark:hover::before,
-.outlineDark:focus-visible::before {
+.outlineDark:focus-visible::before,
+.gold:hover::before,
+.gold:focus-visible::before {
   transform: scaleY(1);
 }
 
+/* Over photographs and dark bands. */
 .outline {
-  min-width: calc(var(--u) * 231);
-  min-height: calc(var(--u) * 36.8);
-  padding: 0 calc(var(--u) * 32);
-  border: 1.5px solid var(--color-cream);
-  background: transparent;
-  color: var(--color-cream);
-  font-size: var(--fs-lead);
-  text-transform: uppercase;
+  border-color: rgba(250, 247, 242, 0.45);
+  background: rgba(250, 247, 242, 0.06);
+  color: var(--color-ivory);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .outline::before {
-  background: var(--color-cream);
+  background: var(--color-ivory);
 }
 
 .outline:hover,
 .outline:focus-visible {
-  color: var(--color-navy);
-  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.55);
+  border-color: var(--color-ivory);
+  color: var(--color-ink);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  translate: 0 -2px;
 }
 
 /* Same shape as .outline, for pale backgrounds. */
 .outlineDark {
-  min-width: calc(var(--u) * 231);
-  min-height: calc(var(--u) * 36.8);
-  padding: 0 calc(var(--u) * 32);
-  border: 1.5px solid var(--color-clay);
+  border-color: rgba(16, 38, 59, 0.3);
   background: transparent;
-  color: var(--color-clay);
-  font-size: var(--fs-lead);
-  text-transform: uppercase;
+  color: var(--color-navy);
 }
 
 .outlineDark::before {
-  background: var(--color-clay);
+  background: var(--color-navy);
 }
 
 .outlineDark:hover,
 .outlineDark:focus-visible {
-  color: var(--color-cream);
-  box-shadow: var(--shadow-lift);
+  border-color: var(--color-navy);
+  color: var(--color-ivory);
+  box-shadow: var(--shadow);
+  translate: 0 -2px;
 }
 
+/* Primary call to action. */
+.gold {
+  background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 55%, var(--color-gold-deep) 100%);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-gold);
+}
+
+.gold::before {
+  background: var(--color-ivory);
+}
+
+.gold:hover,
+.gold:focus-visible {
+  box-shadow: 0 24px 48px -18px rgba(201, 154, 75, 0.8);
+  translate: 0 -2px;
+}
+
+/* Full-width form submit. */
 .solid {
   width: 100%;
-  min-height: calc(var(--u) * 37.4);
-  border: 0;
-  background: var(--color-ink);
-  color: var(--color-sand);
-  font-size: calc(var(--u) * 15.2);
+  background: var(--color-navy);
+  color: var(--color-ivory);
 }
 
 .solid:hover:not(:disabled) {
-  background: #222;
-  box-shadow: 0 14px 24px -14px rgba(0, 0, 0, 0.6);
-  translate: 0 -1px;
+  background: var(--color-ink);
+  box-shadow: var(--shadow);
+  translate: 0 -2px;
 }
 
 .button:active:not(:disabled) {
   translate: 0 0;
   box-shadow: none;
   transition-duration: 0.1s;
-}
-
-/* Comfortable tap targets on touch screens. */
-@media (pointer: coarse) {
-  .outline,
-  .outlineDark,
-  .solid {
-    min-height: 2.75rem;
-  }
 }

@@ -1,55 +1,59 @@
 /*
-  Design tokens. The design was drawn on a 1024px-wide canvas, so `--u` is one
-  design pixel: it stays at 1px up to 1024px, then grows with the window until
-  1536px. Sizes written as calc(var(--u) * n) therefore keep the design's
-  proportions on larger screens.
+  Design tokens. Every colour, size and motion curve used across the site
+  lives here, so the whole look can be tuned from one file.
 */
 
 :root {
-  /* colour */
-  --color-cream: #fff2e9;
-  --color-paper: #fdfdfc;
-  --color-sand: #efe7dd;
-  --color-navy: #132f48;
-  --color-olive: #5f661f;
-  --color-clay: #521f12;
-  --color-blush: #d8a790;
-  --color-ink: #000000;
-  --color-muted: #6e6e6e;
-  --color-tile: #f1e4d6;
+  /* colour — ink navy, warm ivory and a honey-gold accent */
+  --color-ink: #0b1622;
+  --color-navy: #10263b;
+  --color-navy-soft: #183551;
+  --color-ivory: #faf7f2;
+  --color-cream: #f4eee5;
+  --color-sand: #e9dfd1;
+  --color-gold: #c99a4b;
+  --color-gold-light: #e7c88f;
+  --color-gold-deep: #a07530;
+  --color-text: #16202b;
+  --color-muted: #5d6773;
+  --color-line: rgba(16, 38, 59, 0.12);
+  --color-line-light: rgba(250, 247, 242, 0.14);
+  --color-white: #ffffff;
 
-  /* scale */
-  --u: clamp(0.0625rem, 0.09766vw, 0.09375rem);
-  --page-max: calc(var(--u) * 1024.5);
-  --gutter: calc(var(--u) * 30);
+  /* layout */
+  --page-max: 82rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(5rem, 10vw, 9rem);
+  --header-h: 4.75rem;
+  --radius-sm: 0.625rem;
+  --radius: 1.125rem;
+  --radius-lg: 1.75rem;
 
   /* type */
-  --fs-hero: clamp(5rem, 17.25vw, 16.5rem);
-  --fs-title-lg: clamp(3.25rem, 10.28vw, 9.875rem);
-  --fs-title: clamp(2.75rem, 5.86vw, 5.625rem);
-  --fs-accent: clamp(2.75rem, 5.28vw, 5.0625rem);
-  --fs-stat: calc(var(--u) * 35);
-  --fs-brand: calc(var(--u) * 28);
-  --fs-lead: calc(var(--u) * 16);
-  --fs-body: calc(var(--u) * 14);
-  --fs-small: calc(var(--u) * 13);
-  --fs-card: calc(var(--u) * 12.1);
-  --fs-price: calc(var(--u) * 10.7);
+  --fs-hero: clamp(3.5rem, 10.5vw, 9.5rem);
+  --fs-title-lg: clamp(2.75rem, 6.5vw, 5.75rem);
+  --fs-title: clamp(2.25rem, 4.8vw, 4.25rem);
+  --fs-stat: clamp(1.875rem, 3vw, 2.625rem);
+  --fs-brand: 0.9375rem;
+  --fs-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-card: 1.0625rem;
+  --fs-label: 0.75rem;
+
+  /* depth */
+  --shadow-sm: 0 1px 2px rgba(11, 22, 34, 0.06), 0 4px 12px -4px rgba(11, 22, 34, 0.08);
+  --shadow: 0 2px 6px rgba(11, 22, 34, 0.05), 0 24px 48px -24px rgba(11, 22, 34, 0.28);
+  --shadow-lg: 0 4px 12px rgba(11, 22, 34, 0.06), 0 48px 96px -40px rgba(11, 22, 34, 0.45);
+  --shadow-gold: 0 18px 40px -18px rgba(201, 154, 75, 0.65);
 
   /* motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-lift: 0 22px 34px -22px rgba(82, 31, 18, 0.45);
 }
 
-/* Below the design width, nudge small text up so it stays readable. */
 @media (max-width: 899px) {
   :root {
-    --gutter: clamp(1.25rem, 4vw, 2rem);
-    --fs-brand: 1.375rem;
-    --fs-body: 0.9375rem;
-    --fs-small: 0.875rem;
-    --fs-card: 0.875rem;
-    --fs-price: 0.8125rem;
+    --header-h: 4.25rem;
   }
 }

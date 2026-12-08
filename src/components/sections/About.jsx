@@ -11,14 +11,15 @@ const STATS = [
 export default function About() {
   return (
     <section className={styles.about} id="about" aria-labelledby="about-title">
-      <div className={styles.inner}>
+      <div className="container">
         <div className={styles.grid}>
-          <div className="reveal">
+          <div className={`reveal ${styles.text}`}>
+            <p className="eyebrow">Who we are</p>
             <h2 id="about-title" className={`display ${styles.title}`}>
-              About Us
+              About <em>Us</em>
             </h2>
             <div className={styles.copy}>
-              <p>Welcome to Anas Waxes</p>
+              <p className={styles.welcome}>Welcome to Anas Waxes</p>
               <p>
                 At Anas Waxes, we are committed to providing high quality waxes and oils that meet
                 the needs of our customers and businesses. We focus on delivering reliable products,
@@ -36,24 +37,30 @@ export default function About() {
             </div>
           </div>
 
-          <div className={`reveal-photo ${styles.media}`}>
-            <Image
-              src={aboutImage}
-              alt="Drums and sacks of wax stacked inside the Anas Waxes warehouse"
-              fill
-              sizes="(max-width: 899px) 100vw, 45vw"
-              placeholder="blur"
-              className={`parallax-photo ${styles.image}`}
-            />
+          <div className={styles.visual}>
+            <div className={`reveal-photo ${styles.media}`}>
+              <Image
+                src={aboutImage}
+                alt="Drums and sacks of wax stacked inside the Anas Waxes warehouse"
+                fill
+                sizes="(max-width: 899px) 100vw, 45vw"
+                placeholder="blur"
+                className={`parallax-photo ${styles.image}`}
+              />
+            </div>
+            <div className={`reveal ${styles.badge}`} aria-hidden="true">
+              <span className={styles.badgeLabel}>Since</span>
+              <span className={`display ${styles.badgeYear}`}>2009</span>
+            </div>
           </div>
         </div>
 
         <ul className={styles.stats}>
-          <li className="reveal">
-            <Logo size="lg" />
+          <li className={`reveal ${styles.stat} ${styles.logoStat}`}>
+            <Logo size="lg" light />
           </li>
           {STATS.map((stat) => (
-            <li key={stat.value} className="reveal">
+            <li key={stat.value} className={`reveal ${styles.stat}`}>
               <p className={`display ${styles.statValue}`}>{stat.value}</p>
               <p className={styles.statLabel}>{stat.label}</p>
             </li>

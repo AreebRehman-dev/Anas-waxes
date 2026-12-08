@@ -88,6 +88,7 @@ export default function InquiryForm({ initialMessage = '' }) {
       <Button
         type="submit"
         variant="solid"
+        arrow
         className={styles.submit}
         disabled={status === 'submitting'}
       >

@@ -1,49 +1,55 @@
 .intro {
-  background: var(--color-cream);
-  color: var(--color-clay);
-  padding: calc(var(--u) * 116) calc(var(--u) * 44) calc(var(--u) * 64) calc(var(--u) * 53.4);
-}
-
-.inner {
-  max-width: calc(var(--page-max) - var(--u) * 97.4);
-  margin: 0 auto;
+  position: relative;
+  padding: calc(var(--header-h) + clamp(2rem, 4vw, 3.5rem)) 0 var(--section-y);
+  background:
+    radial-gradient(60% 60% at 0% 0%, rgba(201, 154, 75, 0.12), transparent 70%),
+    var(--color-cream);
+  color: var(--color-text);
 }
 
 .crumbs ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5em;
+  gap: 0.625em;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--fs-small);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .crumbs li + li::before {
   content: '/';
-  margin-right: 0.5em;
-  opacity: 0.5;
+  margin-right: 0.625em;
+  color: var(--color-gold);
 }
 
+.crumbs a {
+  color: var(--color-navy);
+}
 
 .crumbs [aria-current] {
-  opacity: 0.7;
+  color: var(--color-muted);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: calc(var(--u) * 447) minmax(0, 1fr);
-  column-gap: calc(var(--u) * 56);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
   align-items: center;
-  margin-top: calc(var(--u) * 32);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .media {
+  position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: calc(var(--u) * 8);
-  background: var(--color-tile);
-  box-shadow: 0 30px 60px -40px rgba(82, 31, 18, 0.5);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(120% 90% at 50% 20%, #fbf8f4 0%, #e6dccd 100%);
+  box-shadow: var(--shadow-lg);
 }
 
 .image {
@@ -58,58 +64,61 @@
   transform: scale(1.04);
 }
 
-.eyebrow {
-  font-family: var(--font-label), system-ui, sans-serif;
-  font-size: var(--fs-small);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
 .title {
-  margin-top: calc(var(--u) * 8);
+  margin-top: 1.25rem;
   font-size: var(--fs-title);
+  color: var(--color-navy);
 }
 
 .description {
-  max-width: 34em;
-  margin-top: calc(var(--u) * 20);
+  max-width: 34rem;
+  margin-top: 1.5rem;
   font-size: var(--fs-lead);
-  line-height: 1.5;
+  line-height: 1.7;
+  color: var(--color-muted);
 }
 
 .specs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  max-width: 34em;
-  margin-top: calc(var(--u) * 28);
-  border-top: 1px solid rgba(82, 31, 18, 0.2);
-  border-bottom: 1px solid rgba(82, 31, 18, 0.2);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-top: 2rem;
 }
 
 .spec {
-  padding: calc(var(--u) * 14) 0;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.65);
 }
 
 .specLabel {
-  font-family: var(--font-label), system-ui, sans-serif;
-  font-size: calc(var(--u) * 11);
-  letter-spacing: 0.15em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--color-gold-deep);
 }
 
 .specValue {
-  margin-top: calc(var(--u) * 4);
-  font-size: var(--fs-stat);
+  margin-top: 0.375rem;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  color: var(--color-navy);
 }
 
-.cta {
-  margin-top: calc(var(--u) * 32);
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 2.25rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .media,
   .body {
-    animation: rise 0.9s var(--ease) both;
+    animation: rise 1s var(--ease-out) both;
   }
 
   .body {
@@ -118,25 +127,11 @@
 }
 
 @media (max-width: 899px) {
-  .intro {
-    padding: 5.5rem var(--gutter) 3.5rem;
-  }
-
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 2rem;
-    margin-top: 1.5rem;
   }
 
   .media {
-    max-width: 28rem;
-  }
-
-  .specLabel {
-    font-size: 0.6875rem;
-  }
-
-  .specValue {
-    font-size: 1.75rem;
+    max-width: 32rem;
   }
 }

@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: 'Anas Waxes',
   brand: 'Anas Waxes & Petroleum',
-  title: 'Anas Waxes & Petroleum — Waxes & Oils',
+  title: 'Anas Waxes & Petroleum | Waxes & Oils',
   description:
     'Anas Waxes supplies high quality waxes and oils for industry across Pakistan. Established 2009.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',

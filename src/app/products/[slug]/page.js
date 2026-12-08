@@ -19,7 +19,7 @@ export function generateMetadata({ params }) {
   const product = getProduct(params.slug);
   if (!product) return {};
 
-  const title = `${product.name} — ${siteConfig.brand}`;
+  const title = `${product.name} | ${siteConfig.brand}`;
   return {
     title,
     description: product.description,

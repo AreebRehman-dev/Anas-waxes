@@ -1,53 +1,88 @@
 .footer {
-  background: var(--color-navy);
+  background: var(--color-ink);
   color: var(--color-sand);
 }
 
 .media {
   position: relative;
-  aspect-ratio: 1024.5 / 396;
-  min-height: 15rem;
-  width: 100%;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(20rem, 42vw, 34rem);
   overflow: hidden;
 }
 
+/* Darken the photo into the footer below it. */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(11, 22, 34, 0.15) 0%, rgba(11, 22, 34, 0.35) 45%, var(--color-ink) 100%),
+    linear-gradient(90deg, rgba(11, 22, 34, 0.55) 0%, transparent 60%);
+}
+
 .image {
+  z-index: -2;
   object-fit: cover;
   object-position: 58% center;
 }
 
+.mediaInner {
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.eyebrow {
+  color: var(--color-gold-light);
+}
+
 .title {
-  position: absolute;
-  left: calc(var(--u) * 18);
-  bottom: calc(var(--u) * 34);
-  font-family: var(--font-accent), Georgia, serif;
-  font-size: var(--fs-accent);
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--color-blush);
+  margin-top: 1rem;
+  font-size: var(--fs-title-lg);
+  color: var(--color-ivory);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 3rem 4rem;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
 .details {
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: calc(var(--u) * 4) var(--gutter) calc(var(--u) * 56) calc(var(--u) * 30);
+  display: grid;
+  gap: 0;
+  align-content: start;
 }
 
-.group + .group {
-  margin-top: calc(var(--u) * 20.5);
+.group {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--color-line-light);
+}
+
+.group:last-child {
+  border-bottom: 1px solid var(--color-line-light);
 }
 
 .label {
-  font-family: var(--font-label), system-ui, sans-serif;
-  font-size: var(--fs-lead);
-  line-height: 1.22;
-  letter-spacing: 0.15em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: var(--color-gold);
 }
 
 .value {
   display: inline-block;
-  margin-top: calc(var(--u) * 9.6);
+  margin-top: 0.625rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-ivory);
   text-decoration: none;
   /* Keeps the .link-line underline animation alongside the colour change. */
   transition:
@@ -56,34 +91,64 @@
 }
 
 .value:hover {
-  color: var(--color-cream);
+  color: var(--color-gold-light);
 }
 
 .phone {
-  font-family: var(--font-label), system-ui, sans-serif;
-  font-size: var(--fs-lead);
-  line-height: 1.22;
-  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
 }
 
 .email {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: calc(var(--u) * 15.4);
-  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.blurb {
+  max-width: 26rem;
+  font-size: var(--fs-small);
+  line-height: 1.7;
+  color: rgba(233, 223, 209, 0.7);
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  gap: 0.625rem 2.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.links a {
+  color: var(--color-ivory);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--color-line-light);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(233, 223, 209, 0.55);
 }
 
 @media (max-width: 899px) {
-  .title {
-    left: var(--gutter);
-    bottom: 1.25rem;
-  }
-
-  .details {
-    padding: 1.5rem var(--gutter) 3rem;
-  }
-
-  .email {
-    font-size: 1.0625rem;
-    overflow-wrap: anywhere;
+  .body {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

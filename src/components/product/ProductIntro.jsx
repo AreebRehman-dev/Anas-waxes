@@ -10,7 +10,7 @@ export default function ProductIntro({ product }) {
 
   return (
     <section className={styles.intro} aria-labelledby="product-title">
-      <div className={styles.inner}>
+      <div className="container">
         <nav aria-label="Breadcrumb" className={styles.crumbs}>
           <ol>
             <li>
@@ -40,7 +40,7 @@ export default function ProductIntro({ product }) {
           </div>
 
           <div className={styles.body}>
-            <p className={styles.eyebrow}>{range}</p>
+            <p className="eyebrow">{range}</p>
             <h1 id="product-title" className={`display ${styles.title}`}>
               {name}
             </h1>
@@ -55,9 +55,14 @@ export default function ProductIntro({ product }) {
               ))}
             </dl>
 
-            <Button href="#inquiry" variant="outlineDark" className={styles.cta}>
-              Request a quote
-            </Button>
+            <div className={styles.actions}>
+              <Button href="#inquiry" variant="gold" arrow className={styles.cta}>
+                Request a quote
+              </Button>
+              <Button href={`/#${category}`} variant="outlineDark">
+                All {shortTitle}
+              </Button>
+            </div>
           </div>
         </div>
       </div>
